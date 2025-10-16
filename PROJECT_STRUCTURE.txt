@@ -1,0 +1,301 @@
+================================================================================
+    MINI SOCIAL MEDIA CONSOLE APPLICATION - COMPLETE PROJECT STRUCTURE
+================================================================================
+
+C:\JAVA-PROJ\
+│
+├── 📄 pom.xml                           # Maven Project Configuration
+│   └── Dependencies: Spring Boot 3.2.0, MySQL, JPA, Lombok, BCrypt
+│
+├── 📄 README.md                         # Complete Documentation
+│   └── Features, Setup, Examples, Troubleshooting
+│
+├── 📄 QUICK_START.md                    # Quick Start Guide
+│   └── 5-minute setup instructions
+│
+├── 📄 PROJECT_SUMMARY.md                # Project Overview
+│   └── Architecture, Features, Tech Stack
+│
+├── 📄 PROJECT_STRUCTURE.txt             # This file
+│   └── Visual project structure
+│
+├── 📄 .gitignore                        # Git ignore rules
+│   └── Excludes build artifacts, IDE files
+│
+└── 📁 src/
+    │
+    ├── 📁 main/
+    │   │
+    │   ├── 📁 java/com/socialmedia/
+    │   │   │
+    │   │   ├── 📄 SocialMediaApplication.java
+    │   │   │   └── Main Spring Boot Application Class
+    │   │   │
+    │   │   ├── 📁 config/
+    │   │   │   └── 📄 PasswordEncoderConfig.java
+    │   │   │       └── BCrypt Password Encoder Bean
+    │   │   │
+    │   │   ├── 📁 entity/
+    │   │   │   ├── 📄 User.java
+    │   │   │   │   └── User Entity (id, name, email, password)
+    │   │   │   ├── 📄 Post.java
+    │   │   │   │   └── Post Entity (id, content, user, timestamp)
+    │   │   │   ├── 📄 Comment.java
+    │   │   │   │   └── Comment Entity (id, text, user, post)
+    │   │   │   ├── 📄 Like.java
+    │   │   │   │   └── Like Entity (id, user, post)
+    │   │   │   └── 📄 UserFollow.java
+    │   │   │       └── Follow Relationship Entity
+    │   │   │
+    │   │   ├── 📁 repository/
+    │   │   │   ├── 📄 UserRepository.java
+    │   │   │   │   └── User Data Access Layer
+    │   │   │   ├── 📄 PostRepository.java
+    │   │   │   │   └── Post Data Access Layer
+    │   │   │   ├── 📄 CommentRepository.java
+    │   │   │   │   └── Comment Data Access Layer
+    │   │   │   ├── 📄 LikeRepository.java
+    │   │   │   │   └── Like Data Access Layer
+    │   │   │   └── 📄 UserFollowRepository.java
+    │   │   │       └── Follow Relationship Data Access Layer
+    │   │   │
+    │   │   ├── 📁 service/
+    │   │   │   ├── 📄 UserService.java
+    │   │   │   │   └── User Business Logic (Register, Login, Search)
+    │   │   │   ├── 📄 PostService.java
+    │   │   │   │   └── Post Business Logic (Create, View, Delete)
+    │   │   │   ├── 📄 CommentService.java
+    │   │   │   │   └── Comment Business Logic (Add, View, Delete)
+    │   │   │   ├── 📄 LikeService.java
+    │   │   │   │   └── Like Business Logic (Like, Unlike)
+    │   │   │   └── 📄 UserFollowService.java
+    │   │   │       └── Follow Business Logic (Follow, Unfollow)
+    │   │   │
+    │   │   ├── 📁 exception/
+    │   │   │   ├── 📄 ResourceNotFoundException.java
+    │   │   │   │   └── Custom Exception for Not Found
+    │   │   │   ├── 📄 ValidationException.java
+    │   │   │   │   └── Custom Exception for Validation Errors
+    │   │   │   └── 📄 GlobalExceptionHandler.java
+    │   │   │       └── Centralized Exception Handling
+    │   │   │
+    │   │   └── 📁 console/
+    │   │       └── 📄 SocialMediaConsole.java
+    │   │           └── CommandLineRunner - Console UI & Menu System
+    │   │
+    │   └── 📁 resources/
+    │       ├── 📄 application.properties
+    │       │   └── Database config, JPA settings, Logging
+    │       ├── 📄 schema.sql
+    │       │   └── Database schema (tables, indexes, constraints)
+    │       └── 📄 data.sql
+    │           └── Sample data (users, posts, comments, likes)
+    │
+    └── 📁 test/
+        └── 📁 java/
+            └── (Test files - to be added)
+
+================================================================================
+                            FILE COUNT SUMMARY
+================================================================================
+
+📊 Total Files Created: 32
+
+📁 Configuration Files: 5
+   - pom.xml
+   - application.properties
+   - schema.sql
+   - data.sql
+   - .gitignore
+
+📁 Java Classes: 22
+   - 1 Main Application
+   - 1 Config Class
+   - 5 Entity Classes
+   - 5 Repository Interfaces
+   - 5 Service Classes
+   - 3 Exception Classes
+   - 1 Console Interface
+
+📁 Documentation Files: 4
+   - README.md
+   - QUICK_START.md
+   - PROJECT_SUMMARY.md
+   - PROJECT_STRUCTURE.txt
+
+================================================================================
+                            LAYER ARCHITECTURE
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────┐
+│                      PRESENTATION LAYER                         │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  SocialMediaConsole.java (CommandLineRunner)             │  │
+│  │  - User Interface                                        │  │
+│  │  - Menu Navigation                                       │  │
+│  │  - Input/Output Handling                                 │  │
+│  └──────────────────────────────────────────────────────────┘  │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                       SERVICE LAYER                             │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  - UserService.java                                      │  │
+│  │  - PostService.java                                      │  │
+│  │  - CommentService.java                                   │  │
+│  │  - LikeService.java                                      │  │
+│  │  - UserFollowService.java                                │  │
+│  │                                                           │  │
+│  │  Responsibilities:                                       │  │
+│  │  - Business Logic                                        │  │
+│  │  - Validation                                            │  │
+│  │  - Transaction Management                                │  │
+│  │  - Exception Handling                                    │  │
+│  └──────────────────────────────────────────────────────────┘  │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      REPOSITORY LAYER                           │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  - UserRepository.java                                   │  │
+│  │  - PostRepository.java                                   │  │
+│  │  - CommentRepository.java                                │  │
+│  │  - LikeRepository.java                                   │  │
+│  │  - UserFollowRepository.java                             │  │
+│  │                                                           │  │
+│  │  Responsibilities:                                       │  │
+│  │  - Data Access                                           │  │
+│  │  - CRUD Operations                                       │  │
+│  │  - Custom Queries                                        │  │
+│  └──────────────────────────────────────────────────────────┘  │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                       ENTITY LAYER                              │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  - User.java                                             │  │
+│  │  - Post.java                                             │  │
+│  │  - Comment.java                                          │  │
+│  │  - Like.java                                             │  │
+│  │  - UserFollow.java                                       │  │
+│  │                                                           │  │
+│  │  Responsibilities:                                       │  │
+│  │  - Data Models                                           │  │
+│  │  - JPA Annotations                                       │  │
+│  │  - Relationships                                         │  │
+│  └──────────────────────────────────────────────────────────┘  │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      DATABASE LAYER                             │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │  MySQL Database (social_media_db)                        │  │
+│  │  - users                                                  │  │
+│  │  - posts                                                  │  │
+│  │  - comments                                               │  │
+│  │  - likes                                                  │  │
+│  │  - user_follows                                           │  │
+│  └──────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                            ENTITY RELATIONSHIPS
+================================================================================
+
+User (1) ──────< (N) Post
+  │                      │
+  │                      │
+  │ (1)                  │ (1)
+  │                      │
+  ▼                      ▼
+Like (N) ──────> (1) Post
+
+User (1) ──────< (N) Comment
+  │                      │
+  │                      │
+  │ (1)                  │ (1)
+  │                      │
+  ▼                      ▼
+Comment (N) ────> (1) Post
+
+User (1) ──────< (N) UserFollow (N) ──────> (1) User
+(Follower)                                    (Following)
+
+================================================================================
+                            KEY FEATURES
+================================================================================
+
+✅ User Management
+   - Registration with email validation
+   - Login with BCrypt password hashing
+   - User search by name
+
+✅ Post Management
+   - Create posts
+   - View all posts (chronological)
+   - View my posts
+   - Delete own posts
+
+✅ Social Features
+   - Like/Unlike posts
+   - Comment on posts
+   - Follow/Unfollow users
+   - View followers/following
+
+✅ Technical Features
+   - Spring Boot 3.2.0
+   - Spring Data JPA
+   - MySQL Database
+   - Transaction Management
+   - Exception Handling
+   - Logging
+   - Input Validation
+
+================================================================================
+                            HOW TO RUN
+================================================================================
+
+1. Prerequisites:
+   ✓ Java 17+
+   ✓ Maven 3.6+
+   ✓ MySQL 8.0+
+
+2. Database Setup:
+   - Start MySQL Server
+   - Update credentials in application.properties
+
+3. Build & Run:
+   cd C:\JAVA-PROJ
+   mvn clean install
+   mvn spring-boot:run
+
+4. Use Sample Data:
+   Email: john.doe@example.com
+   Password: password123
+
+================================================================================
+                            DOCUMENTATION
+================================================================================
+
+📖 README.md           - Complete documentation
+🚀 QUICK_START.md      - Quick setup guide
+📋 PROJECT_SUMMARY.md  - Project overview
+📂 PROJECT_STRUCTURE.txt - This file
+
+================================================================================
+                            PROJECT STATUS
+================================================================================
+
+✅ All Files Created
+✅ All Features Implemented
+✅ Documentation Complete
+✅ Ready to Run
+
+================================================================================
+                            END OF STRUCTURE
+================================================================================
+
